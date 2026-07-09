@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stock_price_updater"
+version = "0.1.0"
+description = "한국 증시 1분봉, 5분봉 데이터를 SQLite DB에 업데이트하는 프로젝트"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "requests>=2.31",
+  "python-dotenv>=1.0",
+  "pandas>=1.5",
+  "pyarrow>=12.0",
+  "fastparquet>=2024.12.0",
+]
+
+[project.scripts]
+update-stock-data = "stock_price_updater.cli:main"
+
+[tool.setuptools]
+packages = ["stock_price_updater"]
+package-dir = { "stock_price_updater" = "." }
