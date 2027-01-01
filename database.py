@@ -9,9 +9,6 @@ import pandas as pd
 import json
 from pathlib import Path
 
-import tempfile
-import shutil
-
 PARQUET_COLUMNS = [
     "code",
     "trade_date",
@@ -190,10 +187,8 @@ def get_latest_trade_date(path: str) -> Optional[str]:
         parse_format = None
     elif "datetime" in columns:
         read_columns = ["datetime"]
-        parse_as_date = False
     elif "timestamp" in columns:
         read_columns = ["timestamp"]
-        parse_as_date = False
     else:
         return None
 
