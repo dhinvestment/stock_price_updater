@@ -129,8 +129,8 @@ def main() -> int:
             logging.info("다음 업데이트 예정: %s (대기 %s초)", next_run, int(wait_seconds))
             if wait_seconds > 0:
                 time.sleep(wait_seconds)
-            updater.update()
-    else:
-        updater.update()
+            updater.update()     # 실패는 updater 가 로그로 남기고, 다음 주기가 다시 받는다
+    elif updater.update():
+        return 1                 # 종목 일부 실패 — run_daily_update.sh 가 set -e 로 여기서 멈춘다
 
     return 0

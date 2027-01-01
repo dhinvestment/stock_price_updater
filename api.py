@@ -1,6 +1,8 @@
 import datetime
 import json
 import logging
+import os
+import tempfile
 import time
 import urllib.parse
 from typing import Any, Dict, List, Optional
@@ -164,8 +166,17 @@ class KoreaInvestApiClient:
                 "saved_at": datetime.datetime.utcnow().isoformat(),
             }
 
-            with self.token_cache_path.open("w", encoding="utf-8") as f:
-                json.dump(data, f, ensure_ascii=False, indent=2)
+            # mkstemp 은 0600 으로 만든다. 새 파일로 바꿔 끼우므로 예전의 넓은 권한도 남지 않는다.
+            fd, tmp = tempfile.mkstemp(
+                prefix="token_cache.", suffix=".tmp", dir=str(self.token_cache_path.parent)
+            )
+            try:
+                with os.fdopen(fd, "w", encoding="utf-8") as f:
+                    json.dump(data, f, ensure_ascii=False, indent=2)
+                os.replace(tmp, self.token_cache_path)
+            finally:
+                if os.path.exists(tmp):
+                    os.unlink(tmp)
 
             logging.info("Saved access token cache to %s", self.token_cache_path)
 
